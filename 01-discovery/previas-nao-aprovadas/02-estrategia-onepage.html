@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prévia do Módulo 2 de Estratégia para o Discovery do CD GL28/SIGA.">
+  <title>Estratégia do CD SIGA | Módulo 2</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-primary-dark: #006b3f;
+      --brand-primary-pure: #079d56;
+      --brand-primary-light: #54bc82;
+      --brand-secondary-pure: #ff8b22;
+      --brand-neutral-extra-dark: #222;
+      --brand-neutral-dark: #444;
+      --brand-neutral-mid-dark: #666;
+      --brand-neutral-medium: #888;
+      --brand-neutral-mid-light: #ddd;
+      --brand-neutral-light: #f0f0f0;
+      --surface-base: #edf2f0;
+      --surface-alt: #f7f5f3;
+      --surface-raised: #fff;
+      --border-default: #f0f0f0;
+      --text-primary: #222;
+      --text-secondary: #666;
+      --feedback-alert: #ffb81a;
+      --feedback-alert-bg: #ffb81a26;
+      --radius-100: 4px;
+      --radius-200: 8px;
+      --radius-300: 12px;
+      --radius-400: 16px;
+      --shadow-sm: 0 0 2px rgb(0 0 0 / 12%);
+      --shadow-md: 0 2px 6px rgb(0 0 0 / 8%);
+      --font-outfit: Outfit, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--surface-base);
+      color: var(--text-primary);
+      font: 400 14px/1.5 var(--font-outfit);
+    }
+
+    .page { width: min(1120px, calc(100% - 40px)); margin: 24px auto; }
+    .topbar { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px; color: var(--text-secondary); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--brand-primary-dark); }
+    .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: var(--radius-200); background: var(--brand-primary-dark); color: white; font-size: 11px; letter-spacing: 0; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 28px 32px; border-radius: var(--radius-400); background: var(--brand-primary-dark); color: white; box-shadow: var(--shadow-md); }
+    .eyebrow { margin: 0 0 8px; color: #bfe7d2; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; }
+    .hero p { max-width: 760px; margin: 12px 0 0; color: #e0f0e8; font-size: 15px; }
+    .status { align-self: start; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 34%); border-radius: 999px; background: rgb(255 255 255 / 12%); color: white; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+    .stat, .card { border: 1px solid rgb(34 34 34 / 5%); border-radius: var(--radius-300); background: var(--surface-raised); box-shadow: var(--shadow-sm); }
+    .stat { padding: 14px 16px; }
+    .stat strong { display: block; color: var(--brand-primary-dark); font-size: 20px; line-height: 1.2; }
+    .stat span { display: block; margin-top: 5px; color: var(--text-secondary); font-size: 12px; }
+    .card { margin-bottom: 16px; padding: 18px 20px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+    h2 { margin: 0; color: var(--brand-primary-dark); font-size: 16px; }
+    h3 { margin: 0; font-size: 13px; }
+    .section-heading small { color: var(--text-secondary); font-size: 11px; }
+    .golden { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .golden-item { padding: 14px; border-radius: var(--radius-200); background: var(--surface-base); }
+    .golden-item b { display: block; margin-bottom: 6px; color: var(--brand-primary-dark); font-size: 12px; }
+    .golden-item p { margin: 0; color: var(--text-secondary); font-size: 12px; }
+    .vision { padding: 16px 18px; border-left: 4px solid var(--brand-primary-pure); border-radius: 0 var(--radius-200) var(--radius-200) 0; background: var(--surface-alt); font-size: 15px; }
+    .vision strong { color: var(--brand-primary-dark); }
+    .subnote { margin: 9px 0 0; color: var(--text-secondary); font-size: 11px; }
+    .hypotheses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .hypothesis { padding: 13px 14px; border: 1px solid var(--border-default); border-radius: var(--radius-200); background: var(--surface-raised); }
+    .hypothesis header { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .hypothesis header b { color: var(--brand-primary-dark); font-size: 12px; }
+    .risk { color: #8a5700; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .hypothesis p { margin: 0; font-size: 12px; }
+    .signal { display: block; margin-top: 7px; color: var(--text-secondary); font-size: 11px; }
+    .source { display: block; margin-top: 5px; color: var(--brand-primary-dark); font-size: 10px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border-default); text-align: left; vertical-align: top; }
+    th { background: var(--surface-base); color: var(--brand-primary-dark); font-size: 10px; }
+    td:first-child { min-width: 280px; font-weight: 600; }
+    .callout { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--feedback-alert); border-radius: 0 var(--radius-200) var(--radius-200) 0; background: var(--feedback-alert-bg); font-size: 12px; }
+    .callout strong { color: #8a5700; }
+    .gate-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .gate-list li { padding: 10px; border-radius: var(--radius-200); background: var(--surface-base); color: var(--text-secondary); font-size: 11px; }
+    .footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 0 2px; color: var(--text-secondary); font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+    a { color: var(--brand-primary-dark); font-weight: 600; }
+    a:focus-visible { outline: 3px solid var(--brand-secondary-pure); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 560px); margin: 12px auto; }
+      .hero { grid-template-columns: 1fr; padding: 22px; }
+      .status { justify-self: start; grid-row: 1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .golden, .hypotheses { grid-template-columns: 1fr; }
+      .gate-list { grid-template-columns: repeat(2, 1fr); }
+      .footer { flex-direction: column; }
+    }
+
+    @media (max-width: 420px) {
+      .topbar { align-items: flex-start; font-size: 10px; }
+      .gate-list { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      .page { width: 100%; margin: 0; }
+      .hero, .stat, .card { box-shadow: none; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card, .stat { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">CD</span><span>GL28 · Centro de Distribuição</span></div>
+      <span>Discovery de Produto · Módulo 2</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Estratégia · prévia baseada no Módulo 1</p>
+        <h1 id="page-title">Conectar planejamento de abastecimento à execução física do CD</h1>
+        <p>Direção inicial para discussão: tornar visíveis as necessidades e rastreáveis as operações, sem presumir arquitetura, escopo ou metas ainda não validados.</p>
+      </div>
+      <span class="status">Rascunho · não aprovado</span>
+    </section>
+
+    <section class="stats" aria-label="Status desta prévia">
+      <div class="stat"><strong>4 hipóteses</strong><span>derivadas de S1–S6</span></div>
+      <div class="stat"><strong>3 candidatos</strong><span>OKRs de instrumentação</span></div>
+      <div class="stat"><strong>0 metas</strong><span>quantitativas validadas</span></div>
+      <div class="stat"><strong>Módulo 1</strong><span>aprovação ainda pendente</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="golden-title">
+      <div class="section-heading">
+        <h2 id="golden-title">Alinhamento estratégico · Golden Circle</h2>
+        <small>Formulação inferida; validar com negócio e sponsor</small>
+      </div>
+      <div class="golden">
+        <article class="golden-item">
+          <b>Por quê · Propósito</b>
+          <p>Dar ao CD meios de planejar e acompanhar o atendimento às obras, conectando necessidades e disponibilidade à execução física, com rastreabilidade entre sistemas.</p>
+        </article>
+        <article class="golden-item">
+          <b>Como · Diferencial</b>
+          <p>Delimitar as responsabilidades entre SAP/ECOPAM, operação física do WMS e transporte, integrando eventos sem duplicar no SIGA compras ou MRP.</p>
+        </article>
+        <article class="golden-item">
+          <b>O quê · Entrega</b>
+          <p>Capacidades para receber, armazenar, inventariar, separar e expedir materiais, com integração e reconciliação SAP × SIGA; arquitetura e MVP a confirmar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="vision-title">
+      <div class="section-heading">
+        <h2 id="vision-title">Visão de produto · rascunho</h2>
+      </div>
+      <div class="vision">
+        Para <strong>administradores e operadores do CD GL28</strong>, que precisam relacionar necessidades das obras, disponibilidade de estoque e execução física, o <strong>Produto Operacional do CD</strong> é uma capacidade de gestão de armazém integrada ao processo de abastecimento que busca tornar o atendimento e os movimentos rastreáveis entre os sistemas envolvidos.
+      </div>
+      <p class="subnote">Nome, usuários prioritários, problema, benefício e arquitetura ainda dependem de validação. Esta visão não define SIGA ou SAP EWM como solução aprovada.</p>
+    </section>
+
+    <section class="card" aria-labelledby="hypotheses-title">
+      <div class="section-heading">
+        <h2 id="hypotheses-title">Hipóteses estratégicas para testar</h2>
+        <small>Sinais mensuráveis propostos; sem baseline ou meta disponível</small>
+      </div>
+      <div class="hypotheses">
+        <article class="hypothesis">
+          <header><b>H1 · Priorização de demandas</b><span class="risk">Risco preliminar: alto</span></header>
+          <p>A priorização melhora quando administradores veem necessidade, estoque, trânsito e próxima ação por demanda.</p>
+          <span class="signal">Sinal: amostra de demandas em que usuários identificam situação, prioridade e próxima ação.</span>
+          <small class="source">Origem: S1/S2 · D2/D3</small>
+        </article>
+        <article class="hypothesis">
+          <header><b>H2 · Execução de armazém</b><span class="risk">Risco preliminar: alto</span></header>
+          <p>Os fluxos físicos podem ser executados se o produto cobrir materiais, lotes, HU/SSCC e tarefas nos cenários reais.</p>
+          <span class="signal">Sinal: cenários de recebimento, armazenagem, inventário, picking e expedição concluídos; registrar exceções.</span>
+          <small class="source">Origem: S3 · D5/D6</small>
+        </article>
+        <article class="hypothesis">
+          <header><b>H3 · Integração rastreável</b><span class="risk">Risco preliminar: alto</span></header>
+          <p>Movimentos são rastreáveis se documentos e confirmações SAP–SIGA tiverem contrato, correlação, reprocessamento e reconciliação definidos.</p>
+          <span class="signal">Sinal: casos de teste ponta a ponta correlacionados; medir divergências e falhas.</span>
+          <small class="source">Origem: S6 · D7/D8/D12</small>
+        </article>
+        <article class="hypothesis">
+          <header><b>H4 · Recorte do MVP</b><span class="risk">Risco preliminar: alto</span></header>
+          <p>Um recorte priorizado por marco evita presumir que todas as capacidades WMS estarão prontas na Fase 1.</p>
+          <span class="signal">Sinal: itens de escopo ligados a marco, dependência, responsável e critério de aceite, revisados pelos responsáveis.</span>
+          <small class="source">Origem: S5 · D11</small>
+        </article>
+      </div>
+      <div class="callout"><strong>Nota:</strong> hipóteses e classificação de risco são preliminares. Validar com usuários, operação, sponsor e responsáveis técnicos antes de orientar investimento ou escopo.</div>
+    </section>
+
+    <section class="card" aria-labelledby="okrs-title">
+      <div class="section-heading">
+        <h2 id="okrs-title">OKRs candidatos · primeiro instrumentar</h2>
+        <small>Sem números inventados; metas e prazos dependem de baseline e aprovação</small>
+      </div>
+      <p><strong>Objetivo preliminar:</strong> estabelecer visibilidade e rastreabilidade do abastecimento e da execução física do CD, com responsabilidades entre sistemas validadas.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Resultado-chave candidato</th><th>Medição</th><th>Baseline / meta</th><th>Janela</th></tr></thead>
+          <tbody>
+            <tr><td>KR1 · Estabelecer a linha de base de demandas com necessidade, situação de estoque/trânsito, prioridade e próxima ação consultáveis.</td><td>Instrumentação</td><td>Não disponível / definir após primeira medição</td><td>A definir com sponsor/PMO</td></tr>
+            <tr><td>KR2 · Medir movimentos rastreáveis do documento SAP à confirmação SIGA e ao retorno SAP, nos fluxos priorizados.</td><td>Instrumentação</td><td>Não disponível / definir após confirmar eventos e contrato</td><td>A definir com SAP/integração</td></tr>
+            <tr><td>KR3 · Estabelecer a linha de base de divergências SAP × SIGA nas dimensões de estoque acordadas.</td><td>Instrumentação</td><td>Não disponível / definir após primeira reconciliação</td><td>A definir com SAP/operação</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>Dependências:</strong> confirmar arquitetura (D1), fluxo de abastecimento (D2), usuários e priorização (D3–D10), MVP (D11), contrato inbound/outbound e eventos (D7/D8/D12).</div>
+    </section>
+
+    <section class="card" aria-labelledby="validation-title">
+      <div class="section-heading">
+        <h2 id="validation-title">O que falta validar antes de aprovar</h2>
+      </div>
+      <ol class="gate-list">
+        <li>Aprovar o Módulo 1; não há dor validada nesta versão.</li>
+        <li>Confirmar arquitetura e fronteiras entre SAP, ECOPAM, SIGA e AWARE.</li>
+        <li>Validar usuários, operação real, exceções e priorização.</li>
+        <li>Definir MVP e entregáveis para os marcos do projeto.</li>
+        <li>Obter fontes de dados e owners para baseline e instrumentação.</li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      <span>Prévia não aprovada. Não usar como compromisso de escopo, arquitetura ou meta.</span>
+      <span class="footer-links">
+        <a href="02-estrategia.md">Estratégia completa</a>
+        <a href="01-discovery.md">Módulo 1 · Discovery</a>
+        <a href="evidencias.md">Base de evidências</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>

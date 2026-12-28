@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One-page do Módulo 1 de Discovery para o CD GL28 e SIGA.">
+  <title>Discovery do CD SIGA | Módulo 1</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-primary-dark: #006b3f;
+      --brand-primary-pure: #079d56;
+      --brand-primary-light: #54bc82;
+      --brand-secondary-pure: #ff8b22;
+      --brand-neutral-extra-dark: #222;
+      --brand-neutral-dark: #444;
+      --brand-neutral-mid-dark: #666;
+      --brand-neutral-medium: #888;
+      --brand-neutral-mid-light: #ddd;
+      --brand-neutral-light: #f0f0f0;
+      --surface-base: #edf2f0;
+      --surface-alt: #f7f5f3;
+      --surface-raised: #fff;
+      --border-default: #f0f0f0;
+      --border-strong: #888;
+      --text-primary: #222;
+      --text-secondary: #666;
+      --text-brand: #006b3f;
+      --feedback-positive: #38c783;
+      --feedback-alert: #ffb81a;
+      --feedback-negative: #e04c36;
+      --feedback-alert-bg: #ffb81a26;
+      --feedback-negative-bg: #f4715d26;
+      --radius-100: 4px;
+      --radius-200: 8px;
+      --radius-300: 12px;
+      --radius-400: 16px;
+      --radius-600: 24px;
+      --shadow-sm: 0 0 2px rgb(0 0 0 / 12%);
+      --shadow-md: 0 2px 6px rgb(0 0 0 / 8%);
+      --font-outfit: Outfit, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--surface-base);
+      color: var(--text-primary);
+      font: 400 14px/1.5 var(--font-outfit);
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 24px auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--brand-primary-dark);
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: var(--radius-200);
+      background: var(--brand-primary-dark);
+      color: white;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 28px 32px;
+      border-radius: var(--radius-400);
+      background: var(--brand-primary-dark);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #bfe7d2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 12px 0 0;
+      color: #e0f0e8;
+      font-size: 15px;
+    }
+
+    .status {
+      align-self: start;
+      padding: 7px 12px;
+      border: 1px solid rgb(255 255 255 / 34%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 12%);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat, .card {
+      border: 1px solid rgb(34 34 34 / 5%);
+      border-radius: var(--radius-300);
+      background: var(--surface-raised);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat { padding: 14px 16px; }
+
+    .stat strong {
+      display: block;
+      color: var(--brand-primary-dark);
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 5px;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .flow-card {
+      margin-bottom: 16px;
+      padding: 18px 20px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--brand-primary-dark);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .section-heading small {
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      position: relative;
+      min-height: 74px;
+      padding: 11px 12px;
+      border-radius: var(--radius-200);
+      background: var(--surface-base);
+    }
+
+    .flow-step:not(:last-child)::after {
+      position: absolute;
+      top: 50%;
+      right: -9px;
+      z-index: 1;
+      color: var(--brand-primary-pure);
+      content: "›";
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1;
+      transform: translateY(-50%);
+    }
+
+    .flow-step b {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--brand-primary-dark);
+      font-size: 13px;
+    }
+
+    .flow-step span {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .csd {
+      margin-bottom: 16px;
+      padding: 18px 20px;
+    }
+
+    .csd-grid {
+      display: grid;
+      grid-template-columns: .78fr 1fr 1.22fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .csd-column {
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-200);
+      background: var(--surface-alt);
+    }
+
+    .csd-column h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0;
+      padding: 10px 12px;
+      background: var(--brand-primary-dark);
+      color: white;
+      font-size: 13px;
+    }
+
+    .csd-column.assumptions h3 { background: #a85b00; }
+    .csd-column.questions h3 { background: #315b83; }
+
+    .csd-column h3 span {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 18%);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .csd-list {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 9px;
+      list-style: none;
+    }
+
+    .csd-list li {
+      padding: 9px 10px;
+      border-radius: var(--radius-100);
+      background: white;
+      color: var(--text-primary);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .csd-list b {
+      color: var(--brand-primary-dark);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .csd-list small {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-secondary);
+      font-size: 9px;
+    }
+
+    .csd-empty {
+      margin: 9px;
+      padding: 12px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-100);
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .glossary {
+      margin-bottom: 16px;
+      padding: 18px 20px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .glossary-term {
+      padding: 9px 10px;
+      border-left: 2px solid var(--brand-primary-pure);
+      border-radius: 0 var(--radius-100) var(--radius-100) 0;
+      background: var(--surface-alt);
+    }
+
+    .glossary-term dt {
+      color: var(--brand-primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .glossary-term dd {
+      margin: 3px 0 0;
+      color: var(--text-secondary);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .9fr);
+      gap: 16px;
+    }
+
+    .card { padding: 18px 20px; }
+
+    .boundary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .boundary-item {
+      padding: 12px;
+      border-left: 3px solid var(--brand-primary-pure);
+      border-radius: 0 var(--radius-200) var(--radius-200) 0;
+      background: var(--surface-alt);
+    }
+
+    .boundary-item:nth-child(2) { border-color: var(--brand-secondary-pure); }
+    .boundary-item:nth-child(3) { border-color: var(--feedback-positive); }
+
+    .boundary-item b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .boundary-item span {
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .controls {
+      margin: 12px 0 0;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .controls strong { color: var(--brand-primary-dark); }
+
+    .question-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: item;
+    }
+
+    .question-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      align-items: start;
+      color: var(--text-primary);
+      font-size: 12px;
+      counter-increment: item;
+    }
+
+    .question-list li::before {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface-base);
+      color: var(--brand-primary-dark);
+      content: counter(item);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .milestone {
+      padding: 11px 12px;
+      border-radius: var(--radius-200);
+      background: var(--surface-base);
+    }
+
+    .milestone time {
+      display: block;
+      color: var(--brand-primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .milestone span {
+      display: block;
+      margin-top: 3px;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--feedback-alert);
+      border-radius: 0 var(--radius-200) var(--radius-200) 0;
+      background: var(--feedback-alert-bg);
+      color: var(--text-primary);
+      font-size: 12px;
+    }
+
+    .callout strong { color: #8a5700; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+      padding: 0 2px;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+
+    a { color: var(--brand-primary-dark); font-weight: 600; }
+    a:focus-visible { outline: 3px solid var(--brand-secondary-pure); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 560px); margin: 12px auto; }
+      .hero { grid-template-columns: 1fr; padding: 22px; }
+      .status { justify-self: start; grid-row: 1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .flow { grid-template-columns: 1fr; }
+      .flow-step { min-height: auto; }
+      .flow-step:not(:last-child)::after {
+        top: auto;
+        right: 12px;
+        bottom: -16px;
+        transform: rotate(90deg);
+      }
+      .csd-grid { grid-template-columns: 1fr; }
+      .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .columns { grid-template-columns: 1fr; }
+      .boundary { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      .topbar { align-items: flex-start; font-size: 10px; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+      .timeline { grid-template-columns: 1fr; }
+      .glossary-grid { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; }
+    }
+
+    @media print {
+      body { background: white; }
+      .page { width: 100%; margin: 0; }
+      .hero, .stat, .card, .flow-card { box-shadow: none; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card, .stat, .flow-card { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">CD</span><span>GL28 · Centro de Distribuição</span></div>
+      <span>Discovery de Produto · Módulo 1</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Empatia · problema antes da solução</p>
+        <h1 id="page-title">Desenhar a operação física do CD no SIGA, conectada ao SAP</h1>
+        <p>Transformar o fluxo de abastecimento e os materiais existentes em necessidades operacionais, regras e dúvidas priorizadas para a imersão.</p>
+      </div>
+      <span class="status">Rascunho · validação pendente</span>
+    </section>
+
+    <section class="stats" aria-label="Status do Discovery">
+      <div class="stat"><strong>0</strong><span>certezas validadas</span></div>
+      <div class="stat"><strong>6</strong><span>suposições a testar</span></div>
+      <div class="stat"><strong>12</strong><span>dúvidas registradas</span></div>
+      <div class="stat"><strong>0</strong><span>dores validadas</span></div>
+    </section>
+
+    <section class="card flow-card" aria-labelledby="flow-title">
+      <div class="section-heading">
+        <h2 id="flow-title">Fluxo inicial de abastecimento</h2>
+        <small>Hipótese montada a partir dos insumos; validar ponta a ponta</small>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><b>ECOPAM</b><span>Necessidades das obras</span></div>
+        <div class="flow-step"><b>SAP</b><span>MRP e documentos de abastecimento</span></div>
+        <div class="flow-step"><b>SIGA · GL28</b><span>Receber, armazenar, separar e expedir</span></div>
+        <div class="flow-step"><b>AWARE</b><span>Transporte e entrega</span></div>
+        <div class="flow-step"><b>Obra / SPE</b><span>Recebimento no destino</span></div>
+      </div>
+    </section>
+
+    <section class="card csd" aria-labelledby="csd-title">
+      <div class="section-heading">
+        <h2 id="csd-title">Matriz CSD · o que sabemos, supomos e precisamos descobrir</h2>
+        <small>Itens não validados permanecem como suposições ou dúvidas</small>
+      </div>
+      <div class="csd-grid">
+        <section class="csd-column certainties" aria-labelledby="certainty-title">
+          <h3 id="certainty-title">Certezas <span>0 validadas</span></h3>
+          <p class="csd-empty">Nenhuma certeza validada nesta versão. Conversões documentais e declarações ainda precisam de confirmação.</p>
+        </section>
+        <section class="csd-column assumptions" aria-labelledby="assumptions-title">
+          <h3 id="assumptions-title">Suposições <span>6 a testar</span></h3>
+          <ol class="csd-list">
+            <li><b>S1</b> SAP/ECOPAM planeja e mantém documentos de compra; SIGA executa o WMS físico; AWARE cuida do transporte.<small>E025–E028, E034–E035</small></li>
+            <li><b>S2</b> “MRP passivo” não impede o SAP de gerar documentos de abastecimento após necessidade aprovada; gatilho e aprovação precisam ser esclarecidos.<small>E003, E026, E034</small></li>
+            <li><b>S3</b> O SIGA atual pode servir de base, mas não comprova cobertura de materiais, lotes, HU/SSCC, tarefas e reconciliação do CD.<small>E023, E027–E028, E038</small></li>
+            <li><b>S4</b> A Fase 1 tende a usar SIGA externo; referências a EWM podem ser estudo ou versão anterior, com eventual migração futura.<small>E014–E016, E032</small></li>
+            <li><b>S5</b> Os marcos de abril e junho/2027 condicionam capacidades, mas não definem sozinhos o MVP nem sua prioridade.<small>E029, E038–E040, E046–E048</small></li>
+            <li><b>S6</b> O desenho propõe middleware entre SAP e SIGA, confirmação SAP para eventos de estoque e AWARE no transporte.<small>E042–E045</small></li>
+          </ol>
+        </section>
+        <section class="csd-column questions" aria-labelledby="doubts-title">
+          <h3 id="doubts-title">Dúvidas <span>12 para descobrir</span></h3>
+          <ol class="csd-list">
+            <li><b>D1</b> Qual arquitetura foi aprovada para a Fase 1: SIGA como WMS externo sobre SAP IM, algum cenário EWM ou outra composição? Quando e sob quais critérios ocorreria eventual migração para SAP EWM?<small>E014–E016, E020, E032</small></li>
+            <li><b>D2</b> Como se conectam MRP passivo, necessidades ECOPAM, R.C. PAM e STO/pedido SAP? Qual evento e aprovação iniciam cada documento?<small>E003, E026, E034</small></li>
+            <li><b>D3</b> Onde o CD verá necessidades, estoque disponível e trânsito? Como define disponibilidade, prioridade e alocação na insuficiência?<small>E024, E026, E031</small></li>
+            <li><b>D4</b> Como tratar trânsito, entregas parciais, atrasos, divergências e mudanças de demanda; quem prioriza?<small>E031</small></li>
+            <li><b>D5</b> Qual é o fluxo físico real do galpão, incluindo pátio, áreas, picking fracionado, staging, docas e papéis por etapa; quem valida antes da contratação da equipe em março?<small>E035–E037, E040, E046</small></li>
+            <li><b>D6</b> Qual regra de lote será usada em cada processo (FIFO, FEFO ou DI), haverá mistura de lotes na posição e como serão atendidas deliveries com vários lotes?<small>E017, E036</small></li>
+            <li><b>D7</b> Qual é o contrato de integração homologado entre SAP e SIGA: APIs/IDocs, middleware ou qRFC, correlação/idempotência, ordem, reprocessamento, monitoramento e contingência?<small>E007, E012, E020–E021</small></li>
+            <li><b>D8</b> Quando SAP posta GR/101 e GI, e o que ocorre se SIGA confirma fisicamente mas SAP rejeita?<small>E010, E013</small></li>
+            <li><b>D9</b> Quem são sponsor, responsável pelo produto, representantes de negócio, operação e time técnico; qual prioridade e disponibilidade para a imersão?<small>E030, E039–E041</small></li>
+            <li><b>D10</b> Quais dados pessoais o produto processará e quem responde por privacidade e segurança?<small>E041</small></li>
+            <li><b>D11</b> Qual escopo mínimo precisa estar pronto para 15/04/2027 e para a primeira importação em junho; o que fica para a Fase 2?<small>E029, E038–E040</small></li>
+            <li><b>D12</b> O inbound começa por PO/STO, inbound delivery ou ambos? Qual o papel da API_PURCHASEORDER_2, inclusive em alterações e cancelamentos?<small>E009, E020, E043</small></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="card" aria-labelledby="boundary-title">
+        <div class="section-heading">
+          <h2 id="boundary-title">Fronteiras de sistema informadas</h2>
+          <small>Decisões e declarações ainda não validadas</small>
+        </div>
+        <div class="boundary">
+          <div class="boundary-item">
+            <b>SAP / ECOPAM</b>
+            <span>Necessidades, MRP passivo, R.C., contratos, materiais e documentos/estoque MM.</span>
+          </div>
+          <div class="boundary-item">
+            <b>SIGA</b>
+            <span>WMS físico: posições, tarefas, recebimento, separação, HU/SSCC e inventário.</span>
+          </div>
+          <div class="boundary-item">
+            <b>AWARE</b>
+            <span>Transporte e entrega na obra, conforme contexto inicial.</span>
+          </div>
+        </div>
+        <p class="controls"><strong>Controles propostos:</strong> correlation ID · idempotência · ACK · retry · fila de erro · auditoria · reconciliação.</p>
+        <div class="callout">
+          <strong>Validar:</strong> arquitetura SIGA/EWM, contrato real do inbound e APIs, além da regra de contabilização no SAP para mudanças de estoque MM.
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="questions-title">
+        <div class="section-heading">
+          <h2 id="questions-title">Três perguntas que destravam o desenho</h2>
+        </div>
+        <ol class="question-list">
+          <li>Qual arquitetura foi aprovada para a Fase 1 e qual é o papel futuro do SAP EWM?</li>
+          <li>Como se conectam MRP passivo, R.C. do PAM e geração de STO/pedido no SAP?</li>
+          <li>Onde o CD prioriza necessidades considerando estoque disponível e material em trânsito?</li>
+        </ol>
+        <div class="timeline" aria-label="Marcos informados">
+          <div class="milestone"><time datetime="2027-01">jan 2027</time><span>Galpão e equipamentos</span></div>
+          <div class="milestone"><time datetime="2027-03">mar 2027</time><span>Equipe do CD contratada</span></div>
+          <div class="milestone"><time datetime="2027-04-15">15 abr 2027</time><span>Go-live da Fase 1</span></div>
+          <div class="milestone"><time datetime="2027-06">jun 2027</time><span>Primeira importação / teste assistido</span></div>
+          <div class="milestone"><time datetime="2027-08">ago 2027*</time><span>Fase 2 indicativa</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card glossary" aria-labelledby="glossary-title">
+      <div class="section-heading">
+        <h2 id="glossary-title">Glossário do módulo</h2>
+        <small>Definições funcionais conforme entendimento atual; confirmar na imersão</small>
+      </div>
+      <dl class="glossary-grid">
+        <div class="glossary-term"><dt>ACK</dt><dd>Confirmação de recebimento ou processamento de uma mensagem.</dd></div>
+        <div class="glossary-term"><dt>API</dt><dd>Interface que permite a comunicação entre sistemas.</dd></div>
+        <div class="glossary-term"><dt>AWARE</dt><dd>Sistema citado para transporte, acompanhamento do trânsito e entrega.</dd></div>
+        <div class="glossary-term"><dt>CD</dt><dd>Centro de Distribuição.</dd></div>
+        <div class="glossary-term"><dt>Correlation ID</dt><dd>Identificador para rastrear uma transação entre sistemas.</dd></div>
+        <div class="glossary-term"><dt>Contrato de Referência</dt><dd>Contrato que, segundo o contexto recebido, aponta o CD como fornecedor para a obra.</dd></div>
+        <div class="glossary-term"><dt>Delivery / remessa</dt><dd>Documento SAP que representa uma etapa de expedição ou recebimento.</dd></div>
+        <div class="glossary-term"><dt>DI</dt><dd>Critério de lote citado nos insumos; significado e regra operacional a confirmar.</dd></div>
+        <div class="glossary-term"><dt>ECOPAM</dt><dd>Sistema/processo de origem das necessidades das obras no contexto descrito.</dd></div>
+        <div class="glossary-term"><dt>EWM</dt><dd>Extended Warehouse Management, solução SAP de gestão de armazéns.</dd></div>
+        <div class="glossary-term"><dt>FEFO</dt><dd>First Expired, First Out: prioriza o lote com vencimento mais próximo.</dd></div>
+        <div class="glossary-term"><dt>FIFO</dt><dd>First In, First Out: prioriza o material recebido primeiro.</dd></div>
+        <div class="glossary-term"><dt>GI</dt><dd>Goods Issue: saída de mercadoria contabilizada no SAP.</dd></div>
+        <div class="glossary-term"><dt>GL28</dt><dd>Identificador do projeto/hub logístico do Centro de Distribuição.</dd></div>
+        <div class="glossary-term"><dt>GR / 101</dt><dd>Goods Receipt / movimento SAP 101: entrada de mercadoria.</dd></div>
+        <div class="glossary-term"><dt>HU</dt><dd>Handling Unit: unidade logística manuseável, como pallet ou volume.</dd></div>
+        <div class="glossary-term"><dt>Inbound / outbound</dt><dd>Fluxos de entrada/recebimento e de saída/expedição do armazém.</dd></div>
+        <div class="glossary-term"><dt>Idempotência</dt><dd>Propriedade que evita duplicar o efeito ao reprocessar a mesma mensagem.</dd></div>
+        <div class="glossary-term"><dt>IDoc</dt><dd>Intermediate Document: formato SAP para troca de dados entre sistemas.</dd></div>
+        <div class="glossary-term"><dt>LOF</dt><dd>Lista que define os materiais que o CD vai trabalhar.</dd></div>
+        <div class="glossary-term"><dt>Middleware</dt><dd>Camada intermediária que conecta sistemas e pode aplicar regras e roteamento.</dd></div>
+        <div class="glossary-term"><dt>MRP</dt><dd>Material Requirements Planning: planejamento das necessidades de materiais; neste contexto, passivo.</dd></div>
+        <div class="glossary-term"><dt>Organização de Compras de Referência</dt><dd>Define, no processo descrito, quais obras serão atendidas pelo CD.</dd></div>
+        <div class="glossary-term"><dt>PAM</dt><dd>Processo associado às R.C. das obras; a expansão da sigla não consta nos insumos.</dd></div>
+        <div class="glossary-term"><dt>Picking</dt><dd>Separação dos materiais para atender uma demanda ou remessa.</dd></div>
+        <div class="glossary-term"><dt>Put-away</dt><dd>Endereçamento e guarda do material recebido em uma posição do armazém.</dd></div>
+        <div class="glossary-term"><dt>qRFC</dt><dd>Queued Remote Function Call: chamada SAP remota processada em fila.</dd></div>
+        <div class="glossary-term"><dt>R.C.</dt><dd>Requisição de Compra.</dd></div>
+        <div class="glossary-term"><dt>Reconciliação SAP × SIGA</dt><dd>Comparação dos saldos e registros operacionais entre os sistemas para identificar divergências.</dd></div>
+        <div class="glossary-term"><dt>SAP</dt><dd>Sistema que, no desenho atual, mantém documentos e registros de estoque do processo.</dd></div>
+        <div class="glossary-term"><dt>SAP IM</dt><dd>Inventory Management: gestão de estoque/inventário no SAP.</dd></div>
+        <div class="glossary-term"><dt>SIGA</dt><dd>Sistema atual usado como base para a operação física/WMS do CD; sem expansão confirmada.</dd></div>
+        <div class="glossary-term"><dt>SPE</dt><dd>Sociedade de Propósito Específico, entidade/obra atendida pelo CD.</dd></div>
+        <div class="glossary-term"><dt>SSCC</dt><dd>Serial Shipping Container Code: código serial de identificação da unidade logística.</dd></div>
+        <div class="glossary-term"><dt>Staging</dt><dd>Área temporária para consolidar pedidos antes da expedição.</dd></div>
+        <div class="glossary-term"><dt>STO</dt><dd>Stock Transport Order: ordem de transferência de estoque entre centros.</dd></div>
+        <div class="glossary-term"><dt>WMS</dt><dd>Warehouse Management System: sistema de gestão das operações de armazém.</dd></div>
+      </dl>
+    </section>
+
+    <footer class="footer">
+      <span>Fontes documentais convertidas ainda precisam de validação humana; nenhuma dor foi considerada comprovada.</span>
+      <span class="footer-links">
+        <a href="01-discovery.md">Discovery completo</a>
+        <a href="evidencias.md">Base de evidências</a>
+        <a href="00-insumos/originais/imagens/image005.png">Desenho de arquitetura</a>
+        <a href="00-insumos/originais/imagens/image004.png">Linha do tempo</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>

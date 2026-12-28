@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prévia do Módulo 3 de Modelagem para o Discovery do CD GL28/SIGA.">
+  <title>Modelagem do CD SIGA | Módulo 3</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-primary-dark: #006b3f;
+      --brand-primary-pure: #079d56;
+      --brand-secondary-pure: #ff8b22;
+      --surface-base: #edf2f0;
+      --surface-alt: #f7f5f3;
+      --surface-raised: #fff;
+      --border-default: #f0f0f0;
+      --text-primary: #222;
+      --text-secondary: #666;
+      --feedback-alert: #ffb81a;
+      --feedback-alert-bg: #ffb81a26;
+      --radius-100: 4px;
+      --radius-200: 8px;
+      --radius-300: 12px;
+      --radius-400: 16px;
+      --shadow-sm: 0 0 2px rgb(0 0 0 / 12%);
+      --shadow-md: 0 2px 6px rgb(0 0 0 / 8%);
+      --font-outfit: Outfit, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface-base); color: var(--text-primary); font: 400 14px/1.5 var(--font-outfit); }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 24px auto; }
+    .topbar { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px; color: var(--text-secondary); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--brand-primary-dark); }
+    .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: var(--radius-200); background: var(--brand-primary-dark); color: white; font-size: 11px; letter-spacing: 0; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 28px 32px; border-radius: var(--radius-400); background: var(--brand-primary-dark); color: white; box-shadow: var(--shadow-md); }
+    .eyebrow { margin: 0 0 8px; color: #bfe7d2; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; }
+    .hero p { max-width: 760px; margin: 12px 0 0; color: #e0f0e8; font-size: 15px; }
+    .status { align-self: start; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 34%); border-radius: 999px; background: rgb(255 255 255 / 12%); color: white; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+    .stat, .card { border: 1px solid rgb(34 34 34 / 5%); border-radius: var(--radius-300); background: var(--surface-raised); box-shadow: var(--shadow-sm); }
+    .stat { padding: 14px 16px; }
+    .stat strong { display: block; color: var(--brand-primary-dark); font-size: 20px; line-height: 1.2; }
+    .stat span { display: block; margin-top: 5px; color: var(--text-secondary); font-size: 12px; }
+    .card { margin-bottom: 16px; padding: 18px 20px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+    h2 { margin: 0; color: var(--brand-primary-dark); font-size: 16px; }
+    h3 { margin: 0; font-size: 13px; }
+    .section-heading small { color: var(--text-secondary); font-size: 11px; }
+    .profiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .profile { padding: 14px; border-left: 3px solid var(--brand-primary-pure); border-radius: 0 var(--radius-200) var(--radius-200) 0; background: var(--surface-alt); }
+    .profile.secondary { border-color: var(--brand-secondary-pure); }
+    .profile h3 { color: var(--brand-primary-dark); }
+    .profile p { margin: 7px 0; font-size: 12px; }
+    .profile small { color: var(--text-secondary); font-size: 10px; }
+    .empathy { display: grid; grid-template-columns: 150px 1fr; gap: 0; border: 1px solid var(--border-default); border-radius: var(--radius-200); overflow: hidden; }
+    .empathy div { padding: 9px 11px; border-bottom: 1px solid var(--border-default); font-size: 11px; }
+    .empathy div:nth-last-child(-n+2) { border-bottom: 0; }
+    .empathy .label { background: var(--surface-base); color: var(--brand-primary-dark); font-weight: 700; }
+    .empathy .unknown { color: var(--text-secondary); font-style: italic; }
+    .journey-note { margin: 0 0 12px; color: var(--text-secondary); font-size: 11px; }
+    .journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .step { position: relative; min-height: 148px; padding: 13px; border-radius: var(--radius-200); background: var(--surface-base); }
+    .step .number { display: grid; width: 24px; height: 24px; place-items: center; margin-bottom: 8px; border-radius: 50%; background: var(--brand-primary-dark); color: white; font-size: 11px; font-weight: 700; }
+    .step h3 { margin-bottom: 6px; color: var(--brand-primary-dark); }
+    .step p { margin: 0; font-size: 11px; }
+    .step small { display: block; margin-top: 8px; color: var(--text-secondary); font-size: 10px; }
+    .callout { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--feedback-alert); border-radius: 0 var(--radius-200) var(--radius-200) 0; background: var(--feedback-alert-bg); font-size: 12px; }
+    .callout strong { color: #8a5700; }
+    .open-items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .open-items li { padding: 10px; border-radius: var(--radius-200); background: var(--surface-base); color: var(--text-secondary); font-size: 11px; }
+    .footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 0 2px; color: var(--text-secondary); font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+    a { color: var(--brand-primary-dark); font-weight: 600; }
+    a:focus-visible { outline: 3px solid var(--brand-secondary-pure); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 560px); margin: 12px auto; }
+      .hero { grid-template-columns: 1fr; padding: 22px; }
+      .status { justify-self: start; grid-row: 1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .profiles, .journey { grid-template-columns: repeat(2, 1fr); }
+      .open-items { grid-template-columns: repeat(2, 1fr); }
+      .footer { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .topbar { align-items: flex-start; font-size: 10px; }
+      .profiles, .journey, .open-items { grid-template-columns: 1fr; }
+      .empathy { grid-template-columns: 105px 1fr; }
+    }
+    @media print {
+      body { background: white; }
+      .page { width: 100%; margin: 0; }
+      .hero, .stat, .card { box-shadow: none; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card, .stat { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">CD</span><span>GL28 · Centro de Distribuição</span></div>
+      <span>Discovery de Produto · Módulo 3</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Modelagem · hipótese a validar com usuários</p>
+        <h1 id="page-title">Modelar quem planeja e quem executa a operação do CD</h1>
+        <p>Perfis e jornada inicial propostos a partir dos insumos. Não representam pesquisa de campo nem dores validadas.</p>
+      </div>
+      <span class="status">Prévia · Módulos 1 e 2 pendentes</span>
+    </section>
+
+    <section class="stats" aria-label="Status da modelagem">
+      <div class="stat"><strong>2 perfis</strong><span>candidatos, sem nomes confirmados</span></div>
+      <div class="stat"><strong>7 etapas</strong><span>jornada hipotética de abastecimento</span></div>
+      <div class="stat"><strong>0 dores</strong><span>validadas com usuários</span></div>
+      <div class="stat"><strong>12 dúvidas</strong><span>abertas no Módulo 1</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="profiles-title">
+      <div class="section-heading">
+        <h2 id="profiles-title">Protopersonas · perfis funcionais hipotéticos</h2>
+        <small>Confirmar papéis, limites de decisão e sobreposição entre funções</small>
+      </div>
+      <div class="profiles">
+        <article class="profile">
+          <h3>Administrador(a) do CD · perfil principal</h3>
+          <p>Possível responsabilidade: relacionar necessidades das obras, estoque disponível e material em trânsito para acompanhar o abastecimento. As regras de prioridade e alocação não estão definidas.</p>
+          <p><strong>Necessidades a testar:</strong> visão por demanda, prioridade, status, responsável e próxima ação. Motivação e receios não foram relatados.</p>
+          <small>Base: E024, E026, E031 · D2–D4, D9</small>
+        </article>
+        <article class="profile secondary">
+          <h3>Operador(a) de armazém · perfil associado</h3>
+          <p>Papel candidato para recebimento, conferência, armazenagem, inventário, separação e expedição. A equipe e a divisão real das tarefas ainda precisam ser identificadas.</p>
+          <p><strong>Necessidades a testar:</strong> instruções de tarefa, identificação de material/lote/HU, posição, confirmação e tratamento de exceções. Dores, motivações e receios não relatados.</p>
+          <small>Base: E027–E028, E035–E037 · D5–D8</small>
+        </article>
+      </div>
+      <div class="callout"><strong>Sem personas validadas:</strong> encarregado da obra e representantes de compras/abastecimento são stakeholders a mapear, mas os materiais não definem suas tarefas no produto. (D9)</div>
+    </section>
+
+    <section class="card" aria-labelledby="empathy-title">
+      <div class="section-heading">
+        <h2 id="empathy-title">Mapa de empatia · administrador(a) do CD</h2>
+        <small>Declaração, hipótese e lacuna estão diferenciadas</small>
+      </div>
+      <div class="empathy" role="table" aria-label="Mapa de empatia hipotético">
+        <div class="label" role="rowheader">Pensa e sente</div><div role="cell">Pergunta de descoberta: “Como priorizar quando a necessidade excede o estoque ou há material em trânsito?” Não é fala observada. (D3–D4)</div>
+        <div class="label" role="rowheader">Vê</div><div role="cell">Precisa relacionar necessidades, estoque disponível e trânsito; telas e fontes reais ainda não foram confirmadas. (E024, E026, E031)</div>
+        <div class="label" role="rowheader">Ouve</div><div class="unknown" role="cell">Sem evidência sobre orientações, comunicação entre áreas ou escalonamento.</div>
+        <div class="label" role="rowheader">Fala e faz</div><div role="cell">O contexto relata o cruzamento entre necessidade, estoque e trânsito; não há observação direta nem regra de prioridade documentada. (E026)</div>
+        <div class="label" role="rowheader">Dores</div><div class="unknown" role="cell">Nenhuma validada. Investigar visibilidade, decisão de alocação, atraso e divergência sem presumir que sejam dores atuais.</div>
+        <div class="label" role="rowheader">Ganhos</div><div role="cell">Hipótese: visão acionável de disponibilidade, prioridade, responsável e próxima ação; validar relevância com usuários.</div>
+      </div>
+      <p class="journey-note">O mapa do operador não pode ser preenchido com confiança: faltam relatos sobre o que pensa, vê, ouve, fala e faz durante a operação.</p>
+    </section>
+
+    <section class="card" aria-labelledby="journey-title">
+      <div class="section-heading">
+        <h2 id="journey-title">Jornada To-Be · hipótese ponta a ponta</h2>
+        <small>Fricções e gatilhos são propostas, não resultados observados</small>
+      </div>
+      <p class="journey-note">Necessidade → decisão → documento SAP → execução SIGA → expedição/entrega → reconciliação. Sequência e sistemas ainda dependem de validação.</p>
+      <div class="journey">
+        <article class="step"><span class="number">1</span><h3>Consultar necessidade</h3><p>Administrador identifica obra, material, quantidade e origem.</p><small>Confirmar dados e fonte. (D2–D3)</small></article>
+        <article class="step"><span class="number">2</span><h3>Avaliar disponibilidade</h3><p>Compara necessidade, estoque disponível e material em trânsito.</p><small>Definir disponibilidade e atualização. (D3–D4)</small></article>
+        <article class="step"><span class="number">3</span><h3>Priorizar e encaminhar</h3><p>Decide ou encaminha ação, inclusive em caso de insuficiência.</p><small>Definir regra, responsável e exceções. (D3–D4)</small></article>
+        <article class="step"><span class="number">4</span><h3>Formalizar atendimento</h3><p>Acompanha o documento SAP ligado à R.C.; STO, pedido e delivery a confirmar.</p><small>Confirmar sequência e gatilho. (D2)</small></article>
+        <article class="step"><span class="number">5</span><h3>Receber e conferir</h3><p>Operador confere material e registra quantidade, lote e HU/SSCC.</p><small>Confirmar objeto inbound e momento do GR/101. (D8, D12)</small></article>
+        <article class="step"><span class="number">6</span><h3>Armazenar e separar</h3><p>Executa put-away, inventário e picking conforme posição, lote e tarefa.</p><small>Definir layout, regra de lote e exceções. (D5–D6)</small></article>
+        <article class="step"><span class="number">7</span><h3>Expedir e reconciliar</h3><p>Confirma GI, acompanha transporte no AWARE e trata divergências.</p><small>Validar contingência, confirmação e reconciliação. (D7–D8)</small></article>
+      </div>
+      <div class="callout"><strong>Gatilho de sucesso proposto:</strong> cada etapa tem usuário, entrada, decisão, confirmação e tratamento de exceção definidos; as métricas e critérios de aceite ainda precisam ser acordados.</div>
+    </section>
+
+    <section class="card" aria-labelledby="open-title">
+      <div class="section-heading">
+        <h2 id="open-title">O que a imersão precisa descobrir</h2>
+      </div>
+      <ul class="open-items">
+        <li>Usuários reais, autoridade e divisão de papéis.</li>
+        <li>Prioridade, disponibilidade e alocação em insuficiência.</li>
+        <li>Fluxo físico do galpão, tarefas e exceções.</li>
+        <li>Arquitetura, documentos e eventos SAP–SIGA.</li>
+        <li>Etapas do MVP e sinais de sucesso reconhecidos pelos usuários.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span>Prévia não aprovada; nenhuma dor ou persona foi validada por pesquisa.</span>
+      <span class="footer-links">
+        <a href="03-modelagem.md">Modelagem completa</a>
+        <a href="02-estrategia-onepage.html">Módulo 2 · Estratégia</a>
+        <a href="01-discovery-onepage.html">Módulo 1 · Discovery</a>
+        <a href="evidencias.md">Base de evidências</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
