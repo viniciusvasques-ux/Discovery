@@ -1,0 +1,206 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T12:00:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="c4-cd-containers" name="C4 - Containers CD">
+    <mxGraphModel dx="2150" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cd-boundary" value="WMS CD — produto independente (proposta)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FBFD;fillOpacity=40;strokeColor=#0E7DAD;strokeWidth=2;dashed=1;connectable=0;pointerEvents=0;container=1;verticalAlign=top;spacingTop=12;fontSize=18;fontStyle=1;fontColor=#0E4D8C;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="40" width="840" height="850" as="geometry"/>
+        </mxCell>
+
+        <object placeholders="1" c4Name="Administrador do CD" c4Type="Person" c4Description="Analisa necessidades, disponibilidade, trânsito e exceções do abastecimento." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="person-admin">
+          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="40" y="110" width="190" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Operador do CD" c4Type="Person" c4Description="Executa recebimento, armazenagem, inventário, separação e expedição." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="person-operator">
+          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="40" y="450" width="190" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="ECOPAM / PAM" c4Type="External Software System" c4Technology="Sistema de planejamento das obras (detalhes a confirmar)" c4Description="Origina necessidades das obras e R.C. conforme processo de negócio." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ecopam">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="300" y="80" width="250" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="SAP S/4HANA + APS Import" c4Type="External Software System" c4Technology="MM / SD / IM / MRP / Fiscal / Comex" c4Description="Mestres, lotes, documentos e saldo IM. Planejamento e compras fora do WMS; parametrização a fechar." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="sap-s4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="610" y="80" width="270" height="155" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Camada de integração SAP" c4Type="External Software System (proposta)" c4Technology="Middleware / API / IDoc — a definir" c4Description="Correlaciona mensagens, aplica idempotência, ordenação, retry, monitoramento e reprocessamento." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#ffffff&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="middleware">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d80073;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#A50040;metaEdit=1;resizable=0;dashed=1;" parent="1" vertex="1">
+            <mxGeometry x="930" y="80" width="270" height="155" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Canal operacional CD" c4Type="Container (proposto)" c4Technology="App/coletor próprio — a decidir" c4Description="Leitura e tarefas CD. Dispositivo, conectividade e offline dependem de validação; não é extensão do SigaMe." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#ffffff&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="rf-app">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;dashed=1;" parent="1" vertex="1">
+            <mxGeometry x="1770" y="485" width="270" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="SIGA — formas" c4Type="External Software System" c4Technology="Produto independente" c4Description="Somente referência de implementação. Sem chamada de negócio ou banco compartilhado com CD." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;%c4Description%&lt;/div&gt;" id="siga-reference">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;align=center;dashed=1;" parent="1" vertex="1">
+            <mxGeometry x="610" y="485" width="270" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="AWARE" c4Type="External Software System" c4Technology="Transporte e entrega — integração a definir" c4Description="Agenda coleta, acompanha trânsito e confirma a entrega na obra." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#ffffff&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="aware">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fa6800;fontColor=#000000;align=center;arcSize=10;strokeColor=#C73500;metaEdit=1;resizable=0;dashed=1;" parent="1" vertex="1">
+            <mxGeometry x="300" y="720" width="250" height="130" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Frontend CD" c4Type="Container (proposto)" c4Technology="React/TypeScript — proposta" c4Description="Aplicação própria de gestão e supervisão; integração ao Portal 360 e painel de necessidades a validar." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="mfe-cd">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;arcSize=10;metaEdit=1;resizable=0;dashed=1;" parent="1" vertex="1">
+            <mxGeometry x="1370" y="120" width="350" height="135" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="APIM corporativo" c4Type="External Container (reuso proposto)" c4Technology="Azure API Management" c4Description="Gateway compartilhado; rotas, identidade e capacidade CD a validar." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="apim-cd">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;arcSize=10;metaEdit=1;resizable=0;dashed=1;" parent="1" vertex="1">
+            <mxGeometry x="930" y="315" width="270" height="105" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="API CD — backend modular" c4Type="Container (proposto)" c4Technology=".NET Minimal API — proposta" c4Description="Domínio WMS próprio, concorrência, integração durável e auditoria. Execução física e resultado SAP separados." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="api-cd">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;arcSize=10;metaEdit=1;resizable=0;dashed=1;" parent="1" vertex="1">
+            <mxGeometry x="1370" y="485" width="350" height="135" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Banco CD próprio" c4Type="Container (proposto)" c4Technology="Azure SQL / EF Core — proposta" c4Description="Materiais, lotes, HU, posições, tarefas e mensagens. Sem tabelas, migrations ou saldo compartilhados com SIGA." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="sql-cd">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;resizable=0;dashed=1;" parent="1" vertex="1">
+            <mxGeometry x="1370" y="690" width="350" height="145" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="title" value="C4 Level 2 — WMS CD independente do SIGA (opção 3)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1000" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="Direcionamento de 23/12, pendente de formalização. SIGA só referência, sem dependência de execução. Stack, contratos, middleware e jornada CD/SAP a validar." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#8A2D2D;" vertex="1" parent="1">
+          <mxGeometry x="40" y="55" width="1160" height="25" as="geometry"/>
+        </mxCell>
+
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS" c4Description="Analisa necessidades" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-admin-mfe">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#10739e;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0;entryY=0.5;metaEdit=1;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="person-admin" target="mfe-cd" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="135" y="275"/>
+                <mxPoint x="1350" y="275"/>
+                <mxPoint x="1350" y="187"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/REST" c4Description="Executa tarefas" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-operator-rf">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#10739e;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;metaEdit=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="person-operator" target="rf-app" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="260" y="525"/>
+                <mxPoint x="260" y="465"/>
+                <mxPoint x="1905" y="465"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/REST" c4Description="Consulta API" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-mfe-apim-cd">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#10739e;rounded=0;edgeStyle=orthogonalEdgeStyle;metaEdit=1;exitX=0.5;exitY=1;entryX=1;entryY=0.15;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="mfe-cd" target="apim-cd" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1545" y="285"/>
+                <mxPoint x="1245" y="285"/>
+                <mxPoint x="1245" y="330.75"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/REST" c4Description="Roteia chamadas" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-apim-api-cd">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#10739e;rounded=0;edgeStyle=orthogonalEdgeStyle;metaEdit=1;exitX=1;exitY=0.85;entryX=0;entryY=0.25;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="apim-cd" target="api-cd" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1245" y="404.25"/>
+                <mxPoint x="1245" y="518.75"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="EF Core / TDS" c4Description="Persiste dados" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-api-sql-cd">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;rounded=0;edgeStyle=orthogonalEdgeStyle;metaEdit=1;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="api-cd" target="sql-cd" edge="1">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="Integração" c4Description="Necessidades" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-ecopam-sap">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;metaEdit=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="ecopam" target="sap-s4" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="425" y="260"/>
+                <mxPoint x="745" y="260"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="API / IDoc — a validar" c4Description="Documentos SAP" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-sap-middleware">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#A50040;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;metaEdit=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="sap-s4" target="middleware" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="745" y="260"/>
+                <mxPoint x="1065" y="260"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/REST — a validar" c4Description="Envia eventos" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-middleware-apim">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#A50040;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;metaEdit=1;exitX=0.8;exitY=1;entryX=0.8;entryY=0;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="middleware" target="apim-cd" edge="1">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTP/API via middleware — proposta" c4Description="Confirma GR/GI" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-api-middleware">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#A50040;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;metaEdit=1;exitX=0;exitY=0.5;entryX=0.5;entryY=1;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="api-cd" target="middleware" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1225" y="552"/>
+                <mxPoint x="1225" y="650"/>
+                <mxPoint x="900" y="650"/>
+                <mxPoint x="900" y="260"/>
+                <mxPoint x="1065" y="260"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="SAP API / IDoc — a validar" c4Description="Solicita movimentos" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-middleware-sap">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#A50040;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;metaEdit=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="middleware" target="sap-s4" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1065" y="290"/>
+                <mxPoint x="745" y="290"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="API / eventos — contrato a definir" c4Description="Eventos logísticos" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-middleware-aware">
+          <mxCell style="startArrow=blockThin;endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;startFill=1;endFill=1;strokeColor=#828282;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;metaEdit=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="middleware" target="aware" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1225" y="235"/>
+                <mxPoint x="1225" y="650"/>
+                <mxPoint x="425" y="650"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/REST" c4Description="Usa operações móveis" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="rel-rf-apim">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;rounded=0;edgeStyle=orthogonalEdgeStyle;dashed=1;metaEdit=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;labelBackgroundColor=default;defaultLabelBackgroundColor=#ffffff;labelPlacement=auto;verticalAlign=bottom;" parent="1" source="rf-app" target="apim-cd" edge="1">
+            <mxGeometry x="-0.45" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1905" y="660"/>
+                <mxPoint x="1320" y="660"/>
+                <mxPoint x="1320" y="440"/>
+                <mxPoint x="1065" y="440"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <mxCell id="legend" value="Azul claro = containers próprios CD propostos; azul escuro = gateway corporativo; cinza/laranja = sistemas externos; magenta = integração SAP proposta. Tracejado = a validar. SIGA sem seta: referência, não integração." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="40" y="950" width="2020" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
