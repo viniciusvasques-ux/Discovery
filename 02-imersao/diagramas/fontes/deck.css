@@ -1,0 +1,31 @@
+section{background:#FFFFFF;color:#222222;font-family:'Outfit',Arial,sans-serif}
+h2,h3{margin:0;font-weight:800}
+p{margin:0;font-size:24px;line-height:1.18}
+.hd{position:absolute;left:0px;top:0px;width:1920px;height:130px;box-sizing:border-box;background:#006B3F;color:#FFFFFF;padding:18px 96px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.eyebrow{font-size:24px;font-weight:600}
+h2{font-size:44px;line-height:1.1}
+.bx{position:absolute;box-sizing:border-box;border-radius:12px;border:3px solid #222222;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.who{font-weight:800}
+.pe{background:#FFFFFF;border-color:#222222}
+.wm{background:#DFF5EA;border-color:#006B3F}
+.sa{background:#006B3F;border-color:#006B3F;color:#FFFFFF}
+.sa span{color:#FFFFFF !important}
+.ot{background:#F7F5F3;border-color:#8A8A8A}
+.da{border-style:dashed;border-color:#666666}
+.pr{border-style:dashed;border-color:#FF8B22;border-width:4px}
+.strong{border-width:6px}
+.big{justify-content:flex-start;padding:18px 20px;gap:14px}
+.big h3{font-size:32px;line-height:1.1}
+.c{align-items:center}
+.lane{position:absolute;box-sizing:border-box;border-radius:12px;padding:0px 18px;display:flex;flex-direction:column;justify-content:center;background:#F7F5F3}
+.lane .ln{font-size:28px;font-weight:800;width:170px;line-height:1.15}
+.l1{background:#EDF8F2}
+.lop{background:#EFEBE6}
+.q{position:absolute;font-weight:600}
+.sp{position:absolute;box-sizing:border-box;border-radius:4px;border-left:8px solid #006B3F;padding:4px 10px 4px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px;background:#F3FAF6}
+.new{border-left-color:#FF8B22;background:#FFF5EB}
+.dt{position:absolute;margin:0;font-size:24px;line-height:29px;font-weight:600;color:#FFFFFF;text-align:center}
+.lb{position:absolute}
+.nm{position:absolute;width:42px;height:42px;line-height:42px;border-radius:21px;background:#FF8B22;color:#222222;text-align:center;font-weight:800;font-size:24px}
+.ft{position:absolute;left:96px;top:1020px;width:1180px;font-size:24px;color:#5F5F5F}
+.src{left:1284px;width:540px;text-align:right}

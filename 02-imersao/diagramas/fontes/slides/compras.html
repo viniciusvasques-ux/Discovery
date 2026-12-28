@@ -1,0 +1,38 @@
+<section id="compras" lang="pt-BR">
+<div class="hd"><p class="eyebrow">Diagrama 3 de 11 · Antes da etapa 1, até a etapa 5</p><h2>Compras: a necessidade da obra usa o saldo do CD ou gera uma compra</h2></div>
+<div class="lane lop" style="left:96px;top:856px;width:1728px;height:142px"><p class="ln">Em aberto</p></div>
+<div class="bx ot" style="left:96px;top:336px;width:238px;height:132px"><p class="who">ECOPAM</p><p class="t">Diz do que a obra precisa</p></div>
+<div class="bx sa" style="left:394px;top:336px;width:238px;height:132px"><p class="who">SAP</p><p class="t">Reúne as necessidades <span style="color:#5F5F5F">·&nbsp;estudos</span></p></div>
+<div data-group style="position:absolute;left:692px;top:322px;width:238px;height:160px"><x-shape kind="diamond" style="position:absolute;left:0px;top:0px;width:238px;height:160px;background:#222222"></x-shape><p class="dt" style="left:0px;top:51px;width:238px">Há saldo<br>no CD?</p></div>
+<div class="bx sa" style="left:990px;top:162px;width:298px;height:132px"><p class="who">SAP</p><p class="t">Gera transferência (holding) ou venda (SPE) <span style="color:#5F5F5F">·&nbsp;estudos</span></p></div>
+<div class="bx wm" style="left:1586px;top:162px;width:238px;height:132px"><p class="who">WMS do CD</p><p class="t">Forma a carga para a obra</p></div>
+<div class="bx pe" style="left:990px;top:510px;width:238px;height:132px"><p class="who">Suprimentos</p><p class="t">Compra o material <span style="color:#5F5F5F">·&nbsp;estudos</span></p></div>
+<div class="bx ot" style="left:1288px;top:510px;width:238px;height:132px"><p class="who">APASSOS</p><p class="t">Cuida dos documentos <span style="color:#5F5F5F">·&nbsp;estudos</span></p></div>
+<div class="bx sa" style="left:1586px;top:510px;width:238px;height:132px"><p class="who">SAP</p><p class="t">Registra o aviso de chegada</p></div>
+<div class="bx wm" style="left:1586px;top:336px;width:238px;height:132px"><p class="who">WMS do CD</p><p class="t">Recebe e guarda, etapas 2 a 4</p></div>
+<div class="bx ot da" style="left:96px;top:518px;width:536px;height:116px"><p class="t"><b>Em aberto:</b> compra nacional desde o início ou depois da importada? O caminho seria o mesmo, sem o APASSOS <span style="color:#5F5F5F">·&nbsp;leitura&nbsp;nossa</span></p></div>
+<div class="sp has" style="left:96px;top:716px;width:852px;height:126px"><p class="who">Já existe no SIGA, falta no WMS</p><p class="t">Nada equivalente. Há só importação de planilhas em formatos de formas.</p></div>
+<div class="sp new" style="left:972px;top:716px;width:852px;height:126px"><p class="who">Não existe no SIGA: criar</p><p class="t">Aviso de chegada vindo do SAP, com lote e origem. Cargas a partir dos pedidos do SAP.</p></div>
+<x-connector x1="334" y1="402" x2="394" y2="402" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="632" y1="402" x2="692" y2="402" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="811" y1="322" x2="811" y2="228" head="none" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="811" y1="228" x2="990" y2="228" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="811" y1="482" x2="811" y2="576" head="none" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="811" y1="576" x2="990" y2="576" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="1288" y1="228" x2="1586" y2="228" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="1228" y1="576" x2="1288" y2="576" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="1526" y1="576" x2="1586" y2="576" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="1705" y1="510" x2="1705" y2="468" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<x-connector x1="1705" y1="336" x2="1705" y2="294" head="end" style="color:#006B3F;border-width:4px"></x-connector>
+<p class="nm" style="left:1564px;top:136px">5</p>
+<p class="nm" style="left:1266px;top:484px">1</p>
+<p class="nm" style="left:1564px;top:310px">2</p>
+<p class="lb " style="left:826px;top:240px;width:120px;text-align:left">Sim</p>
+<p class="lb " style="left:826px;top:536px;width:120px;text-align:left">Não</p>
+<p class="q" style="left:310px;top:870px;width:342px">O CD também negocia e compra, ou só Suprimentos?</p>
+<p class="q" style="left:688px;top:870px;width:342px">O CD guarda estoque extra para reposição?</p>
+<p class="q" style="left:1066px;top:870px;width:342px">O planejamento calcula sozinho ou alguém aprova?</p>
+<p class="q" style="left:1444px;top:870px;width:342px">A compra nacional entra desde o início ou depois, como diz o BC?</p>
+<p class="ft">Sem marca: conversa com o Reinaldo, 28/12. BC: business case. Estudos: documentos do projeto.</p><p class="ft src">Uso interno · Proposta de 28/12/2026</p>
+<aside></aside>
+</section>

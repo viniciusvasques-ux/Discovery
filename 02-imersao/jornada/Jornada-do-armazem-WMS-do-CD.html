@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- MRV-CLASSIFICACAO: USO-INTERNO -->
+<head>
+<meta charset="utf-8">
+<meta name="mrv-classificacao" content="uso-interno">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jornada do armazém com o WMS do CD</title>
+<meta name="claude:search" content="Jornada visual do material em um centro de distribuição, do aviso de chegada à saída para a obra, com o WMS do CD, sistema novo baseado no SIGA, e integração com SAP e APASSOS. Mostra a planta do armazém com oito etapas numeradas, o que cada sistema faz, controle de estoque, exemplo de carga com lotes, integrações e decisões em aberto. Mapa de processo, fluxo logístico, WMS.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+/* Tokens do Design System MRV&CO (artifact 9mzuzVeinfT1UjjZPxstpu, v.1795096451-211d) */
+:root{color-scheme:light dark;--brand-primary-dark:light-dark(#006b3f,#54bc82);--brand-secondary-pure:light-dark(#ff8b22,#ffa952);--text-primary:light-dark(#222,#fff);--text-secondary:light-dark(#666,#b0b0b0);--text-on-action:light-dark(#222,#1a1a1a);--text-on-neutral:light-dark(#fff,#1a1a1a);--surface-raised:light-dark(#fff,#1a1a1a);--surface-alt:light-dark(#f7f5f3,#232120);--brand-neutral-mid-light:light-dark(#ddd,#444);--brand-background-feedback-positive:#38c78326;--radius-100:4px;--radius-300:12px;--radius-900:999px;--bg:var(--surface-raised);--ink:var(--text-primary);--mut:var(--text-secondary);--yard:var(--surface-alt);--floor:var(--surface-raised);--line:var(--brand-neutral-mid-light);--g:var(--brand-primary-dark);--gt:var(--brand-primary-dark);--on-g:var(--text-on-neutral);--o:var(--brand-secondary-pure);--rack:var(--brand-background-feedback-positive)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(16px,calc(50vw - 600px))}
+.top{background:var(--g);color:var(--on-g);padding-block:clamp(24px,3vw,40px)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;max-width:20ch;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:70ch}
+.top p{font-size:18px;margin:0}
+.yard{background:var(--yard);padding-block:20px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:860px;height:auto}
+svg text{fill:var(--ink);font:600 16px Outfit,"Segoe UI",Arial,sans-serif}
+svg .n{font-weight:800;font-size:17px;fill:var(--text-on-action)}svg .w{fill:var(--on-g)}svg .s{font-size:14px;font-weight:400}
+.src{font-size:14px;margin:10px 0 0}
+i.t{font-style:normal;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:var(--radius-900);padding:0 8px;color:var(--mut);white-space:nowrap}
+.steps{display:grid;margin-top:22px}
+.step{display:grid;grid-template-columns:52px minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding-block:20px;border-top:1px solid var(--line)}
+.num{width:42px;height:42px;border-radius:var(--radius-900);background:var(--o);color:var(--text-on-action);font-weight:800;font-size:20px;display:grid;place-items:center}
+.step p{margin:0}.step b.l{display:block;font-size:14px;color:var(--gt)}
+.none{color:var(--mut)}
+.base{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:10px;font-size:15px}.base>div{border-inline-start:4px solid var(--gt);border-radius:var(--radius-100);padding:2px 0 2px 12px}.base>div.new{border-color:var(--o)}.base b{display:block;font-size:14px}
+@media(max-width:860px){.base{grid-template-columns:minmax(0,1fr)}.step>div.base{grid-column:2}}
+.green{background:var(--g);color:var(--on-g)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+.green i.t{color:var(--on-g);border-color:currentColor}.four p{font-size:16px;margin:0}
+.sand{background:var(--yard)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:start;font-size:14px;color:var(--gt);padding:8px 12px 8px 0;vertical-align:bottom}
+td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+.lot{display:grid;grid-template-columns:58px minmax(0,1fr) 96px;gap:10px;align-items:center;margin-bottom:9px}
+.bar{height:24px;display:flex;border-radius:var(--radius-100);overflow:hidden}.bar u{display:block;height:100%;background:var(--gt)}.bar u.out{background:var(--o)}
+.lot span:last-child{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.tot{font-size:21px;font-weight:800;margin:14px 0 6px}
+ol.q{padding-inline-start:24px;margin:16px 0 0;columns:2;column-gap:48px}ol.q li{break-inside:avoid;margin-bottom:14px;padding-inline-start:4px}
+@media(max-width:860px){.step{grid-template-columns:48px minmax(0,1fr)}.step>div:not(.num){grid-column:2}.four,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}ol.q{columns:1}}
+@media(max-width:600px){.four{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--gt)}}
+@media print{.band{padding-block:16px}.step,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="band top">
+<h1>A jornada do material dentro do armazém</h1>
+<p>Premissa: o CD terá um sistema novo, o WMS do CD, construído com base no SIGA e integrado ao SAP, com o APASSOS na importação. Proposta de 28/12/2026.</p>
+</header>
+
+<section class="band yard">
+<div class="scroll">
+<svg viewBox="0 0 1200 560" role="img" aria-label="Planta esquemática do armazém: o material entra pela esquerda, passa por recebimento, preparação, depósitos, separação e carga, e sai pelo despacho. O SAP participa na entrada e na saída.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--o)"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--gt)"/></marker>
+<g id="tr"><path d="M0 0h88v56h-88z" style="fill:var(--g)"/><path d="M92 16h22l14 20v20h-36z" style="fill:var(--o)"/><path d="M98 22h13l9 13h-22z" style="fill:var(--bg)"/><circle cx="22" cy="58" r="10" style="fill:var(--ink)"/><circle cx="66" cy="58" r="10" style="fill:var(--ink)"/><circle cx="108" cy="58" r="10" style="fill:var(--ink)"/></g>
+<g id="r"><path d="M0 0h52v30h-52z" style="fill:var(--rack);stroke:var(--gt)"/><path d="M6 8h11v18h-11zM21 8h11v18h-11zM36 8h11v18h-11z" style="fill:var(--o)"/></g></defs>
+
+<!-- topo -->
+<circle cx="24" cy="36" r="17" style="fill:var(--o)"/><text class="n" x="24" y="42" text-anchor="middle">1</text>
+<text x="50" y="32">Previsão de chegada</text><text class="s" x="50" y="52">ECOPAM diz o que entra, APASSOS traz os documentos da importação</text>
+<path d="M75 66V262" fill="none" style="stroke:var(--gt)" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#b)"/>
+<text x="732" y="32">ECOPAM</text><text class="s" x="732" y="52">diz o que cada obra precisa</text>
+<path d="M712 24V96" fill="none" style="stroke:var(--gt)" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#b)"/>
+
+<!-- prédio -->
+<path d="M150 104H1050V424H150z" style="fill:var(--floor);stroke:var(--gt)" stroke-width="7"/>
+<g style="stroke:var(--line)" stroke-width="2"><path d="M300 108V420M424 108V420M684 108V420M806 196V420M930 108V420M684 196H930M428 300H684"/></g>
+<path d="M150 262v72M1050 262v72" style="stroke:var(--floor)" stroke-width="9"/>
+
+<circle cx="176" cy="136" r="17" style="fill:var(--o)"/><text class="n" x="176" y="142" text-anchor="middle">2</text><text x="164" y="180">Recebimento</text><text x="164" y="200">e descarga</text>
+<circle cx="326" cy="136" r="17" style="fill:var(--o)"/><text class="n" x="326" y="142" text-anchor="middle">3</text><text x="314" y="180">Preparação</text><text class="s" x="314" y="200">ordem e etiqueta</text>
+<circle cx="450" cy="136" r="17" style="fill:var(--o)"/><text class="n" x="450" y="142" text-anchor="middle">4</text><text x="476" y="142">Armazenamento</text>
+<text class="s" x="438" y="178">Depósito 1</text><use href="#r" x="438" y="190"/><use href="#r" x="496" y="190"/><use href="#r" x="554" y="190"/><use href="#r" x="612" y="190"/>
+<text class="s" x="438" y="412">Depósito 2</text><use href="#r" x="438" y="358"/><use href="#r" x="496" y="358"/><use href="#r" x="554" y="358"/><use href="#r" x="612" y="358"/>
+<circle cx="712" cy="150" r="17" style="fill:var(--o)"/><text class="n" x="712" y="156" text-anchor="middle">5</text><text x="738" y="146">Formação de carga</text><text class="s" x="738" y="166">pedidos, carga e romaneio</text>
+<circle cx="712" cy="222" r="17" style="fill:var(--o)"/><text class="n" x="712" y="228" text-anchor="middle">6</text><text x="696" y="260">Separação</text>
+<circle cx="834" cy="222" r="17" style="fill:var(--o)"/><text class="n" x="834" y="228" text-anchor="middle">7</text><text x="818" y="260">Carga</text>
+<circle cx="958" cy="136" r="17" style="fill:var(--o)"/><text class="n" x="958" y="142" text-anchor="middle">8</text><text x="942" y="180">Despacho</text><text class="s" x="942" y="200">nota e baixa</text>
+
+<!-- caminho -->
+<use href="#tr" x="8" y="272"/><use href="#tr" x="1064" y="272"/>
+<path d="M144 300H1056" fill="none" style="stroke:var(--o)" stroke-width="8" marker-end="url(#a)"/>
+<path d="M740 314V338H640V314" fill="none" style="stroke:var(--o)" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#a)"/>
+<text class="s" x="694" y="362">sobra volta</text><text class="s" x="694" y="380">ao depósito</text>
+
+<!-- sap -->
+<path d="M150 484H1050V544H150z" style="fill:var(--g)"/><text class="w" x="600" y="520" text-anchor="middle">SAP: quantidade, nota fiscal e contabilidade</text>
+<path d="M225 430V478" style="stroke:var(--gt)" stroke-width="4" marker-end="url(#b)"/><text x="240" y="460">entra no estoque</text>
+<path d="M990 430V478" style="stroke:var(--gt)" stroke-width="4" marker-end="url(#b)"/><text x="976" y="460" text-anchor="end">sai do estoque</text>
+<text class="s" x="590" y="460" text-anchor="middle">das etapas 3 a 7, endereço e tarefas só no WMS</text>
+</svg>
+</div>
+<p class="src">Planta esquemática, sem escala: o layout do galpão ainda não está definido. Conteúdo sem marca vem da conversa com o Reinaldo em 28/12/2026, que é a visão prioritária. A marca <i class="t">estudos</i> indica complemento dos documentos do projeto, <i class="t">BC</i>, conteúdo do business case BC-2026-063, e <i class="t">interpretação</i>, leitura nossa a validar.</p>
+</section>
+
+<section class="band">
+<h2>Oito etapas, do aviso de chegada à saída para a obra</h2>
+<p>Antes da primeira etapa, o WMS do CD precisa ter o armazém cadastrado: depósitos, ruas, prateleiras e a estratégia de armazenamento de cada material. O lote que sai é determinado pelo SAP <i class="t">BC</i>. Em cada etapa, a faixa de baixo separa o que o SIGA já tem hoje (base a adaptar) do que precisa ser criado.</p>
+<div class="steps" id="steps"></div>
+</section>
+
+<section class="band green">
+<h2>Enquanto o material está guardado, o WMS do CD cuida do estoque</h2>
+<div class="four">
+<div><h3>Posição de estoque</h3><p>Mostra material, lote, quantidade, local e posição no local. É o resultado das entradas menos as saídas.</p></div>
+<div><h3>Inventário</h3><p>Contagem por lista cega (sem mostrar o saldo a quem conta) ou rotativa. O operador lê a etiqueta e o WMS compara com a posição.</p></div>
+<div><h3>Tratamento de divergências</h3><p>Se a contagem não bate, a diferença vira baixa por perda no SAP. O objetivo é igualar as quantidades dos dois sistemas.</p></div>
+<div><h3>Movimentação interna</h3><p>Troca de endereço para organizar o armazém em horas livres. Função desejável, que não passa pelo SAP <i class="t">estudos</i>.</p></div>
+</div>
+<p style="margin:24px 0 0"><b>No SIGA hoje:</b> saldo por posição, inventário com até três contagens e cálculo de acuracidade, movimentação entre posições. <b>Criar no WMS:</b> contagem por lote e endereço, lista cega, aprovação da diferença e ajuste no SAP.</p>
+</section>
+
+<section class="band">
+<h2>Exemplo: 140 unidades saem, 10 voltam para a prateleira</h2>
+<p>Quatro obras fazem pedidos e o caminhão leva até 150. Agrupando por material, formam-se duas cargas. Os números são os do quadro da reunião, ilustrativos.</p>
+<div class="two">
+<div>
+<h3>Dos pedidos às cargas</h3>
+<table><thead><tr><th>Pedido</th><th>Material</th><th>Qtde.</th><th>Nota fiscal</th></tr></thead><tbody>
+<tr><td colspan="4"><b>Carga 1: 140 unidades, 2 notas</b></td></tr>
+<tr><td>1, obra 1 (SPE)</td><td>1</td><td>100</td><td>Venda</td></tr>
+<tr><td>3, obra 3 (holding)</td><td>1</td><td>40</td><td>Transferência</td></tr>
+<tr><td colspan="4"><b>Carga 2: 50 unidades, 2 notas</b></td></tr>
+<tr><td>2, obra 2 (SPE)</td><td>2</td><td>30</td><td>Venda</td></tr>
+<tr><td>4, obra 4 (holding)</td><td>2</td><td>20</td><td>Transferência</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Lotes do material 1 depois da carga 1</h3>
+<div id="lots"></div>
+<p class="tot">770 antes, 630 depois, no SAP e no WMS</p>
+<p>Em laranja, o que saiu. A separação trouxe o lote 1 inteiro (100) e o lote 5 inteiro (50). O caminhão levou 140 e as 10 restantes voltaram ao armazém com nova ordem e etiqueta. O quadro escolheu o lote 5 livremente. Pelo business case, o SAP determina o lote e o WMS não o troca <i class="t">BC</i>. Em FIFO, sairiam os lotes 1, 2 e parte do 3.</p>
+</div>
+</div>
+</section>
+
+<section class="band sand">
+<h2>O que o WMS do CD troca com o SAP</h2>
+<p>O SAP não precisa saber o endereço de nada. Ele troca com o WMS apenas o que muda quantidade ou gera documento. A análise do SIGA não encontrou interface com o SAP: todas as trocas abaixo precisam ser criadas. A integração de entrada citada como existente na conversa precisa ser confirmada.</p>
+<table class="stack"><thead><tr><th>Quando</th><th>De, para</th><th>O que passa</th></tr></thead><tbody id="ints"></tbody></table>
+</section>
+
+<section class="band">
+<h2>Onde esta proposta difere dos estudos do projeto</h2>
+<p>Nestes pontos seguimos a visão do Reinaldo. Os documentos precisam ser ajustados se ela for aprovada.</p>
+<table class="stack"><thead><tr><th>Tema</th><th>Nesta proposta</th><th>Nos estudos</th></tr></thead><tbody id="difs"></tbody></table>
+</section>
+
+<section class="band">
+<h2>Existe no SIGA e não aparece na jornada do WMS</h2>
+<table class="stack"><thead><tr><th>Função do SIGA</th><th>O que faz hoje</th><th>A decidir para o WMS</th></tr></thead><tbody>
+<tr><td data-l="Função do SIGA"><b>Acesso por estoque</b></td><td data-l="O que faz hoje">Define quais estoques cada usuário acessa.</td><td data-l="A decidir para o WMS">Perfis por depósito e operação.</td></tr>
+<tr><td data-l="Função do SIGA"><b>App SigaMe</b></td><td data-l="O que faz hoje">Consulta, conferência e leitura de QR, somente online.</td><td data-l="A decidir para o WMS">Coletor do CD e operação sem conexão.</td></tr>
+<tr><td data-l="Função do SIGA"><b>Importação de planilhas e Análise de Lista</b></td><td data-l="O que faz hoje">Valida listas de peças e calcula corte, solda e sucata.</td><td data-l="A decidir para o WMS">Se há carga de dados por planilha.</td></tr>
+<tr><td data-l="Função do SIGA"><b>Remodelagem e ordens de serviço</b></td><td data-l="O que faz hoje">Serviços em formas junto a fornecedores.</td><td data-l="A decidir para o WMS">Específico de formas. Indicação nossa: não levar. <i class="t">interpretação</i></td></tr>
+</tbody></table>
+</section>
+
+<section class="band sand">
+<h2>Três ciclos a propor na imersão</h2>
+<p>Não estão decididos para esta jornada. O business case os registra no go-live <i class="t">BC</i>.</p>
+<table class="stack"><thead><tr><th>Ciclo</th><th>No SIGA hoje</th><th>O que seria criado no WMS</th></tr></thead><tbody>
+<tr><td data-l="Ciclo"><b>Devolução da obra ao CD</b></td><td data-l="No SIGA hoje">Retorno e cancelamento locais, só para formas.</td><td data-l="O que seria criado no WMS">Retorno com documento de origem, inspeção, destino e lançamento no SAP.</td></tr>
+<tr><td data-l="Ciclo"><b>Estorno após contabilização no SAP</b></td><td data-l="No SIGA hoje">Não encontrado.</td><td data-l="O que seria criado no WMS">Reversão ligada ao lançamento original, com autorização e confirmação do SAP.</td></tr>
+<tr><td data-l="Ciclo"><b>Reabastecimento interno</b></td><td data-l="No SIGA hoje">Não encontrado. Há movimentação manual entre posições.</td><td data-l="O que seria criado no WMS">Reposição das posições de separação fracionada, por mínimo ou demanda.</td></tr>
+</tbody></table>
+</section>
+
+<section class="band sand">
+<h2>Decisões para fechar antes do desenho final</h2>
+<ol class="q">
+<li><b>APASSOS.</b> Não apareceu na conversa. Assumimos que ele fala com o SAP, e o SAP avisa o WMS, como no desenho do CD. Haverá integração direta com o WMS?</li>
+<li><b>Origem do pedido da obra.</b> O ECOPAM envia direto ao WMS ou passa pelo SAP, que cria o documento de transferência ou venda? O quadro mostra ainda outra origem, com sigla ilegível.</li>
+<li><b>Produto com avaria ou divergência na chegada.</b> Os estudos preveem uma área de qualidade, que não foi citada na conversa. Ela entra na planta?</li>
+<li><b>Conferência final antes da carga.</b> Está nos estudos e não foi citada. Fica dentro da separação ou vira uma etapa?</li>
+<li><b>Transporte.</b> Ainda não se sabe se a contratação do frete acontece dentro do CD. Os estudos divergem entre AWARE e SAP TM.</li>
+<li><b>Entrada fiscal.</b> O quadro registra MIGO nas duas entradas. Os estudos usam MIRO para a fatura. Qual transação vale?</li>
+<li><b>Falha na baixa.</b> O que fazer se o caminhão já saiu e o SAP rejeitar o lançamento?</li>
+<li><b>Perdas de inventário.</b> Quem aprova a baixa? Os estudos indicam o gestor do CD e a Controladoria.</li>
+<li><b>Responsáveis e layout.</b> Falta definir quem executa cada etapa e a planta real do galpão.</li>
+<li><b>Contingência.</b> O que fazer se o WMS não ficar pronto para o go-live ou falhar em operação? O business case leva o ponto à imersão <i class="t">BC</i>.</li>
+<li><b>Ondas.</b> O business case as inclui no go-live. Falta definir o que o negócio espera delas <i class="t">BC</i>.</li>
+</ol>
+</section>
+<script>
+{
+const E=' <i class="t">estudos</i>',I=' <i class="t">interpretação</i>',N='<span class="none">Não participa.</span>';
+const S=[
+['Previsão de chegada','O ECOPAM diz o que vai entrar. Na importação, o APASSOS reúne os documentos de embarque e desembaraço.'+E+'','Recebe do SAP a lista de notas esperadas.','Registra o aviso de chegada (inbound) e a pré-entrada (pré-GED). No quadro, esse trecho está com a Seidor.','Nada equivalente. Há só importação de planilhas em formatos de formas.','Aviso de chegada vindo do SAP, com lote e origem.'],
+['Recebimento e descarga','O caminhão chega, o material é descarregado e conferido com a nota.','Mostra as notas em uma tela de recebimento. O operador confere e confirma com OK.','Com o OK, lança a entrada física e depois a fiscal, que segue para pagamento e fiscal. O estoque é carregado aqui.','Romaneio de entrada com conferência, confirmação e registro de divergência, na web e no app SigaMe.','Recebimento por documento do SAP, lote e origem, avaria e quarentena, resposta ao SAP.'],
+['Preparação para armazenar','O material recebe uma etiqueta com código de barras e aguarda a empilhadeira.','Emite a ordem de armazenamento, que diz em qual depósito e posição guardar, e imprime a etiqueta.',N,'Etiqueta QR de peça e leitura no app.','Ordem de armazenamento como tarefa, sugestão de endereço, etiqueta de lote e palete.'],
+['Armazenamento','A empilhadeira leva o material até o endereço indicado na ordem.','Registra material, lote, quantidade, local e posição.',N+' Não conhece o endereço.','Hub, fileira e posição, bloqueios, saldo por posição e movimentação entre posições.','Zonas, capacidade por posição, saldo por lote e confirmação do destino por leitura.'],
+['Formação de carga','Os pedidos das obras são agrupados por material ou por região, até a capacidade do caminhão.','Recebe os pedidos, forma as cargas e gera o romaneio, com os lotes a buscar.','Guarda o documento de transferência ou venda de cada pedido.'+E+'','Reserva, separação e romaneio de saída de peças.','Cargas a partir dos pedidos do SAP, lote determinado pelo SAP e ondas (BC).'],
+['Separação (picking)','O operador busca os lotes e leva para a área de separação. O que sobra volta ao depósito.','Indica lote e endereço. Para a sobra, emite nova ordem de armazenamento e etiqueta.',N,'Separação com validação do saldo disponível.','Tarefa por lote e endereço, bloqueio de lote diferente, separação fracionada (BC).'],
+['Carga (packing)','O material separado é montado no palete e colocado no caminhão. Um palete pode levar mais de um lote.','Registra quais lotes e quantidades seguem na carga.',N,'Composição de paletes no romaneio de saída.','Palete com identificação única e conteúdo por lote, conferência contra o pedido, área de doca.'],
+['Despacho','O caminhão sai com as notas fiscais e o romaneio impresso.','Pede a emissão das notas, imprime os documentos e baixa o próprio estoque.','Emite uma nota por obra (venda para SPE, transferência para holding) e baixa o estoque.','Registro de saída e histórico de movimentação.','Emissão de nota e baixa pelo SAP, liberação fiscal e bloqueio de saída sem liberação.']];
+steps.innerHTML=S.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div><b class="l">WMS do CD</b><p>${s[2]}</p></div><div><b class="l">SAP</b><p>${s[3]}</p></div><div class="base"><div class="has"><b>Já existe no SIGA, falta no WMS</b><p>${s[4]}</p></div><div class="new"><b>Não existe no SIGA: criar</b><p>${s[5]}</p></div></div></div>`).join('');
+const L=[[1,100,0],[2,20,20],[3,300,300],[4,200,200],[5,50,10],[6,100,100]];
+lots.innerHTML=L.map(([n,a,d])=>`<div class="lot"><span>Lote ${n}</span><div class="bar"><u style="width:${d/3}%"></u><u class="out" style="width:${(a-d)/3}%"></u></div><span>${a===d?a:a+' → '+d}</span></div>`).join('');
+const row=(h,r)=>r.map(x=>'<tr>'+x.map((c,i)=>`<td data-l="${h[i]}">${i?c:'<b>'+c+'</b>'}</td>`).join('')+'</tr>').join('');
+ints.innerHTML=row(['Quando','De, para','O que passa'],[
+['Antes da chegada','APASSOS para SAP','Documentos e situação da importação'+E],
+['Antes da chegada','SAP para WMS','Notas e itens esperados, com material, lote e quantidade'+E],
+['OK do recebimento','WMS para SAP','Entrada física, seguida da entrada fiscal'],
+['Pedido da obra','ECOPAM ou SAP para WMS','Material, quantidade e obra de destino. Caminho a definir'],
+['Despacho','WMS para SAP','Itens, lotes e quantidades da carga, para emitir as notas e baixar o estoque'],
+['Despacho','SAP para WMS','Notas fiscais prontas para impressão'+I],
+['Divergência no inventário','WMS para SAP','Baixa da diferença como perda'],
+['Todos os dias'+E,'WMS e SAP','Comparação de saldos por material e lote']]);
+difs.innerHTML=row(['Tema','Nesta proposta','Nos estudos'],[
+['Nota fiscal e baixa','A emissão da nota no despacho dispara a baixa nos dois sistemas. A nota é emitida pelo SAP (BC).','Primeiro a baixa, no fechamento da carga. Depois a nota.'],
+['Entrada no estoque','No OK do recebimento, antes de guardar.','O desenho do CD concorda. O estudo de interfaces deixa em aberto.'],
+['Sobra da separação','Volta ao depósito com nova ordem e etiqueta.','Não detalhado.']]);
+}
+</script>
+</body>
+</html>
